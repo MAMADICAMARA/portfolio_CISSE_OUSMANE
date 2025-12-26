@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "Portfolio API - OUSMANE CISSE",
+    "description": "Collection pour tester et gérer le backend du portfolio (MongoDB, Admin, Projets, Contact, etc.)",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Admin (créer un utilisateur admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password\",\n  \"name\": \"OUSMANE CISSE\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/admin/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "api",
+                "admin",
+                "register"
+              ]
+            },
+            "description": "Crée un nouvel utilisateur admin. Retourne un JWT token.\nNote: fonctionne seulement si aucun admin n'existe."
+          },
+          "response": []
+        },
+        {
+          "name": "Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/admin/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "api",
+                "admin",
+                "login"
+              ]
+            },
+            "description": "Se connecte comme admin et récupère un JWT token."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Projets",
+      "item": [
+        {
+          "name": "GET - Lister tous les projets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/projects",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "api",
+                "projects"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Créer un projet (avec token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Pont de Kankan\",\n  \"shortDescription\": \"Construction d'un pont en béton armé\",\n  \"description\": \"Projet complet avec études de sol et gestion des eaux\",\n  \"image\": \"https://example.com/image.jpg\",\n  \"tags\": [\"infrastructure\", \"pont\"]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/projects",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "api",
+                "projects"
+              ]
+            },
+            "description": "Crée un nouveau projet (nécessite un token admin)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Contact",
+      "item": [
+        {
+          "name": "POST - Envoyer un message de contact",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jean Dupont\",\n  \"email\": \"jean@example.com\",\n  \"subject\": \"Demande de consultation\",\n  \"message\": \"Bonjour, j'aimerais discuter d'un projet...\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/contact",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "api",
+                "contact"
+              ]
+            },
+            "description": "Envoie un message de contact (aucune authentification requise)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET - Server Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "api"
+              ]
+            },
+            "description": "Vérifie que le serveur est actif."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "admin_token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
