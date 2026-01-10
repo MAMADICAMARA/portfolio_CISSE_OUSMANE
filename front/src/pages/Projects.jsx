@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import Modal from '../Components/Modal.jsx';
 import { mockProjects } from '../data/mockProjects';
-import batimentlabe from '../assets/projets/projet1/batiment-labe.png';
-import ecoleFaranah from '../assets/projets/projet1/ecole-faranah.png';
-import pontKankan from '../assets/projets/projet1/pont-kankan.png';
+import batimentlabe from '../assets/projets/projet1/projet1.jpeg';
+import ecoleFaranah from '../assets/projets/projet1/photo 1.jpeg';
+import pontKankan from '../assets/projets/projet1/hero photo.jpeg';
+import projet1Img2 from '../assets/projets/projet1/photo 2.jpeg';
+import projet1Img3 from '../assets/projets/projet1/photo 3.jpeg';
+import projet1Img4 from '../assets/projets/projet1/photo 4.jpeg';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
