@@ -11,7 +11,7 @@ export const mockProjects = [
     id: 1,
     title: "Construction Pont Rural – Région de Kankan",
     shortDescription: "Pont en béton armé de 45m sur rivière, capacité 40 tonnes.",
-    image: ,
+    image: pontKankan,
   },
   {
     id: 2,
