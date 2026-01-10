@@ -5,7 +5,7 @@ import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import { mockProjects } from '../data/mockProjects';
-import HeroPhoto from '../assets/projets/hero photo.jpeg';
+import HeroPhoto from '../assets/projets/herophoto.jpeg';
 
 const Home = () => {
   return (
